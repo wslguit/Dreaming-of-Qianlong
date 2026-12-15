@@ -1,0 +1,92 @@
+{
+  "kloofendal_48d_partly_cloudy_puresky_2k.hdr": {
+    "asset": "kloofendal_48d_partly_cloudy_puresky",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+    "md5": "2eba3a4d7eeb23cbfbeca364c97e7980",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+    "sha256": "5244534e9cf5b606f2ff513aa00ddb161b0a4826ffd88a0d3bd03ac29247d198",
+    "bytes": 5451493
+  },
+  "rock_face_03_diff_4k.jpg": {
+    "asset": "rock_face_03",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/rock_face_03/rock_face_03_diff_4k.jpg",
+    "md5": "50105980b509029b9040f43b1f6ddc71",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/rock_face_03",
+    "sha256": "83148536c125cee3a2e2fc1368c8851ad4c87aef8b8bb35c5129d82d223effb3",
+    "bytes": 15319503
+  },
+  "rock_face_03_rough_4k.jpg": {
+    "asset": "rock_face_03",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/rock_face_03/rock_face_03_rough_4k.jpg",
+    "md5": "d3c9ecf45bb2fb122272b8015eb3e74d",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/rock_face_03",
+    "sha256": "b6bf6baf88d605e6d4532a844c85b39eaf7141d57ec0e2b55ad0991b3200546c",
+    "bytes": 10380943
+  },
+  "rock_face_03_disp_4k.jpg": {
+    "asset": "rock_face_03",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/rock_face_03/rock_face_03_disp_4k.jpg",
+    "md5": "00b989230994ee1b893cc30bf4859943",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/rock_face_03",
+    "sha256": "44446dd462dc07ab8c62b9dcb752f4a6f2ed0c4dde9103559dcde31e5360aaff",
+    "bytes": 2365155
+  },
+  "stone_tiles_02_diff_4k.jpg": {
+    "asset": "stone_tiles_02",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/stone_tiles_02/stone_tiles_02_diff_4k.jpg",
+    "md5": "90864e05714cf8e7a7f042d217a8a698",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/stone_tiles_02",
+    "sha256": "ac8e735c9f9cecb7f60b8780869de8f4ad5f2125012ecd6b49efa245c7a36e2e",
+    "bytes": 14847024
+  },
+  "stone_tiles_02_rough_4k.jpg": {
+    "asset": "stone_tiles_02",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/stone_tiles_02/stone_tiles_02_rough_4k.jpg",
+    "md5": "32bd3fd5aa0ab21b0148ed1b6ee1ae11",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/stone_tiles_02",
+    "sha256": "e9e36e9061cc9de8833201d38f4c0fae8d66dd06cf24a0ddeb5684e919ef0c99",
+    "bytes": 10057715
+  },
+  "stone_tiles_02_disp_4k.jpg": {
+    "asset": "stone_tiles_02",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/stone_tiles_02/stone_tiles_02_disp_4k.jpg",
+    "md5": "033401d25e8aa40a793c9e5003043e3a",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/stone_tiles_02",
+    "sha256": "d0715cc7cf53fadc8e1337c3c65c636e49ab86c7b4e8cc876bbcdeea02261684",
+    "bytes": 3725666
+  },
+  "wood_table_001_diff_4k.jpg": {
+    "asset": "wood_table_001",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/wood_table_001/wood_table_001_diff_4k.jpg",
+    "md5": "a091443bf883e836b9d604dba4eda765",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/wood_table_001",
+    "sha256": "5da68c7ebe8732f029ecbd602cb0d86d2a271e32539df953a0f10efa052b9516",
+    "bytes": 3562033
+  },
+  "wood_table_001_rough_4k.jpg": {
+    "asset": "wood_table_001",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/wood_table_001/wood_table_001_rough_4k.jpg",
+    "md5": "e19b8452ad31ab76ef763d0f4d71caca",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/wood_table_001",
+    "sha256": "1349d61fee3ccc6f6b4bfe5f49ebf4803c1d88bd4ba2c6e2fd3a40da84a459af",
+    "bytes": 3630403
+  },
+  "wood_table_001_disp_4k.jpg": {
+    "asset": "wood_table_001",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/wood_table_001/wood_table_001_disp_4k.jpg",
+    "md5": "3392bfc1de41cc7ee2a40fc737f8c1b2",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/wood_table_001",
+    "sha256": "64948be76b2384e79459f0d5ac6fd88912c64e71377e3ade2ec7b18480f532f0",
+    "bytes": 4217301
+  }
+}
