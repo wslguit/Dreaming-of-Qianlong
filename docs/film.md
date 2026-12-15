@@ -1,6 +1,6 @@
 # 一分钟，二十个镜头 · The camera reel
 
-[首页](../README.md)　·　[English](../README.en.md)　·　[相机数据](../manifests/shots.json)　·　[十五幅 4K 原图](https://github.com/wslguit/Dreaming-of-Qianlong/releases/download/v1.0.0/Dreaming.of.Qianlong.Stills.4K.zip)
+[首页](../README.md)　·　[English](../README.en.md)　·　[相机数据](../manifests/shots.json)　·　[自行渲染 4K 剧照](build.md)
 
 镜头从海晏堂的广角切入十二个铜首近景。第 23 秒绢灯入画，水声渐弱。第 39 秒从炉顶切到楼顶。第 45 秒贴近水面，最后八秒灯火映在湖里。
 
@@ -33,7 +33,7 @@ The cut from the round lid to the roof lands at 39 seconds. Frame 1 is the start
 
 下方是宽银幕选帧。对应的 4K 剧照保留更多上下空间。点击图片查看预览原图。
 
-The frames below show the graded cinema crop. The downloadable PNGs use the full 16∶9 camera gate.
+The frames below show the graded cinema crop. Use the open-gate option to render the full 16∶9 camera gate locally.
 
 **01　池上一线晴 · Sun after rain　／　F0074**
 

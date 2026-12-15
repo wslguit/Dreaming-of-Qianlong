@@ -2,16 +2,11 @@
 
 [首页](../README.md)　·　[English](../README.en.md)　·　[分镜](film.md)　·　[素材署名](../THIRD_PARTY.md)
 
-## 打开工程 · Open the scene
+## 入口 · Start here
 
-[下载预建工程](https://github.com/wslguit/Dreaming-of-Qianlong/releases/download/v1.0.0/Dreaming.of.Qianlong.Blender.zip)。解压后直接打开 `Yuanmingyuan.blend`。建议使用 Blender 5.2.1 LTS。相机在时间轴上自动切换。按小键盘 0 进入相机，按 F12 渲染当前帧。工程内有三个主景，片中听到的混音与题字在后期合成。
+[获取轻量源码](https://github.com/wslguit/Dreaming-of-Qianlong/archive/refs/heads/main.zip)。解压后从仓库根目录运行下方命令。仓库和 Release 都不包含预制 .blend，所有中间文件和最终场景均在本地生成。
 
-Open the prebuilt scene in Blender 5.2.1 LTS. All textures are packed. The scene opens on the boat shot. Use Numpad 0 to toggle camera view. F12 makes a native Cycles render. No plugin or external font is needed. In the extracted folder, run the following commands to inspect and sample the scene.
-
-```sh
-python tools/build.py check --scene Yuanmingyuan.blend
-python tools/build.py preview --scene Yuanmingyuan.blend --frame 74 734 1174 --width 960
-```
+Download the source or clone the repository. Run all commands in its root. The editable scene is generated locally from Python, the included parameters and verified textures.
 
 ## 从空场景重建 · Build from source
 
@@ -36,6 +31,16 @@ python tools/build.py preview --frame 218 657 927 1388 --samples 8
 - `preview` 默认用 CPU，在 `build/preview` 保存 16 位 PNG。支持 `--device OPTIX` 和 `--open-gate --width 3840`。更换参数再次渲染时请指定另一处 `--output`。
 
 The assets command fetches 73.56 MB and verifies each SHA-256. Use `assets --from-dir PATH` for a local copy. The remaining build runs offline. Allow 7 GiB of working space. The 19 stages save to `build/Yuanmingyuan.blend`. Use `--keep` to inspect intermediate projects. Supply locally licensed CJK fonts via `QIANLONG_FONT` and `QIANLONG_BRUSH` to include relief lettering when rebuilding. Missing fonts omit those details. Rendering defaults to CPU. Add `--device OPTIX` on a compatible GPU. Use a fresh output directory to repeat a preview.
+
+## 生成后查看 · View your build
+
+打开 build/Yuanmingyuan.blend，在相机视图中拖动时间轴，F12 渲染当前画面。渲染一张完整 4K 画幅静帧可使用下方命令。
+
+Open build/Yuanmingyuan.blend and use Numpad 0. For a single native UHD open-gate render, run the example below.
+
+~~~sh
+python tools/build.py preview --open-gate --width 3840 --samples 128 --frame 1174 --output build/uhd
+~~~
 
 ## 制作记录 · Making the film
 
@@ -73,9 +78,9 @@ The finishing tool expects the complete numbered RGB16 PNG sequence, 1920 × 816
 
 ## 复核 · Verification
 
-- 发布副本含 10,869 个对象、315 个材质、20 台相机和 9 张内嵌图像。按网格数据块计有 12,973,958 个面。工程压缩包解压后用 CPU 渲染了第 734 帧。
-- 核对每个镜头的首、中、尾帧，共检查 60 组焦距和对焦距离。重建工程与发布副本以 640 × 272、6 采样对照渲染第 74、218、586、734、927、1038、1174、1388 帧。
+- 用于核对的原始工程副本含 10,869 个对象、315 个材质、20 台相机和 9 张内嵌图像。按网格数据块计有 12,973,958 个面。重建版在相同条件下为 12,974,030 个面。
+- 核对每个镜头的首、中、尾帧，共检查 60 组焦距和对焦距离。重建工程与本地原始副本以 640 × 272、6 采样对照渲染第 74、218、586、734、927、1038、1174、1388 帧。
 - 重建版保留的两件隐藏旧香炉网格与原工程有 72 个面的总差异。两件在成片中均已替换。重建与原工程的可见镜头不依赖这两件旧网格。
 - 在制作机上用源码重做了音轨。七份 WAV 的 SHA-256 与交付文件一致。不同平台、字体和编码器版本可能产生差异。
 
-The packaged scene passed a fresh CPU render and all 60 sampled lens and focus checks. Eight comparison renders covered all three sets. Two hidden, superseded burner meshes account for a 72-face difference between the source rebuild and the original. Both use the replacement for photography. The seven WAV files matched the originals byte for byte on the production machine.
+The local reference scene passed a fresh CPU render and all 60 sampled lens and focus checks. Eight comparison renders covered all three sets. Two hidden, superseded burner meshes account for a 72-face difference between the source rebuild and the original. Both use the replacement for photography. The seven WAV files matched the originals byte for byte on the production machine.

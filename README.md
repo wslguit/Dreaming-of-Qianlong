@@ -1,26 +1,38 @@
-# 梦回乾隆 · 金晖
+# 梦回乾隆 · 圆明园程序化建模
 
-*Dreaming of Qianlong · Golden Light*
+*Dreaming of Qianlong · A procedural reconstruction of Yuanmingyuan in Blender*
 
-**简体中文**　·　[English](README.en.md)　　[一分钟短片，轻量版 56 MB](https://github.com/wslguit/Dreaming-of-Qianlong/releases/download/v1.0.0/Dreaming.of.Qianlong.Light.mp4)　·　[下载全部版本](https://github.com/wslguit/Dreaming-of-Qianlong/releases/tag/v1.0.0)
+**简体中文**　·　[English](README.en.md)　　[下载源码 · 约 1.4 MB](https://github.com/wslguit/Dreaming-of-Qianlong/archive/refs/heads/main.zip)　·　[一分钟原片 · 154 MB](https://github.com/wslguit/Dreaming-of-Qianlong/releases/download/v1.0.0/Dreaming.of.Qianlong.mp4)　·　[轻量版 · 56 MB](https://github.com/wslguit/Dreaming-of-Qianlong/releases/download/v1.0.0/Dreaming.of.Qianlong.Light.mp4)　·　[MIT 许可](LICENSE)
+
+从一片空场景开始，用 Python 搭起雨后的海晏堂、宫廷书房和入夜的海岳开襟。运行下方命令，在自己的电脑上生成可编辑的 Blender 工程，沿着 20 台相机游园，也可以改写一副铜首的轮廓，或给画舫换一条航线。
 
 [![海晏堂雨后，水柱在青瓦和石阶之间交错](docs/gallery/01-haiyantang.webp)](docs/gallery/01-haiyantang.webp)
 
 **海晏堂 · 第 74 帧**　雨刚停，水面还留着云影。镜头从池边升起，十二道泉水在石阶前交汇。
 
-这是一部用 Blender 和 Python 制作的圆明园短片。沿着水声走进书房，再从一缕香烟转到湖面。全片一分钟，20 个镜头，1,440 帧。建筑、器物与水法按画面需要作艺术复原，书房是独立搭建的布景。
+## 从零构建
 
-## 先选一份下载
+仓库包含建模脚本、镜头数据、图册、配乐与后期源码。无需下载任何预制 .blend。按下列顺序运行，使用 Python 3.12 和 Blender 5.2.1 LTS。将 Blender 加入 PATH，或设置环境变量 BLENDER 指向可执行文件。
 
-| 内容 | 下载 | 规格 |
-| --- | --- | --- |
-| 轻量工程源码 | [ZIP](https://github.com/wslguit/Dreaming-of-Qianlong/archive/refs/tags/v1.0.0.zip) | 含建模、运镜、配乐、后期脚本和图册，贴图按需获取 |
-| 直接打开的 Blender 工程 | [ZIP · 412 MB](https://github.com/wslguit/Dreaming-of-Qianlong/releases/download/v1.0.0/Dreaming.of.Qianlong.Blender.zip) | 20 台动画相机，9 张内嵌图像，离线可用 |
-| 一分钟成片 | [轻量版 · 56 MB](https://github.com/wslguit/Dreaming-of-Qianlong/releases/download/v1.0.0/Dreaming.of.Qianlong.Light.mp4)　[原题字版 · 154 MB](https://github.com/wslguit/Dreaming-of-Qianlong/releases/download/v1.0.0/Dreaming.of.Qianlong.mp4)　[原纯净版 · 158 MB](https://github.com/wslguit/Dreaming-of-Qianlong/releases/download/v1.0.0/Dreaming.of.Qianlong.Clean.mp4) | H.264 · 1080p · 24 fps · 立体声 |
-| 十五幅原生 4K 剧照 | [ZIP · 141 MB](https://github.com/wslguit/Dreaming-of-Qianlong/releases/download/v1.0.0/Dreaming.of.Qianlong.Stills.4K.zip) | 3840 × 2160 · PNG · 独立渲染 |
-| 《长春引 · 雨霁》与环境音 | [ZIP · 60 MB](https://github.com/wslguit/Dreaming-of-Qianlong/releases/download/v1.0.0/Dreaming.of.Qianlong.Audio.zip) | 五条分轨、合奏和 24 位混音 |
+~~~sh
+git clone https://github.com/wslguit/Dreaming-of-Qianlong.git
+cd Dreaming-of-Qianlong
+python tools/build.py assets
+python tools/build.py build
+python tools/build.py preview --frame 74 734 1174
+~~~
 
-[分镜与十五幅画面](docs/film.md)　·　[工程重建与制作记录](docs/build.md)　·　[素材出处与使用范围](THIRD_PARTY.md)　·　[SHA-256](manifests/SHA256SUMS.txt)
+第一次获取约 74 MB 的 CC0 贴图。接着 19 个构建步骤从空场景生成 **build/Yuanmingyuan.blend** 并重新打开它，检查相机和内嵌图像。预览输出到 **build/preview/**。已下载 ZIP 的读者可以解压后直接在仓库根目录执行最后三条命令。
+
+| 想改什么 | 从这里开始 |
+| --- | --- |
+| 湖岸轮廓、桥梁与建筑布局 | [园区平面](src/garden/main.py) · [木构](src/garden/timber.py) · [海晏堂](src/garden/hai.py) |
+| 生肖造型、水束位置 | [铜胎参数](src/garden/dream/rain/gold/casting.py) · [喷嘴与水束](src/garden/dream/rain/gold/sculpt.py) |
+| 摄影机、焦点、切镜时间 | [运镜](src/garden/dream/rain/gold/lens.py) · [书房转场](src/garden/dream/rain/gold/desk/dolly.py) · [逐镜数据](manifests/shots.json) |
+| 雨痕、茶器与湖面 | [材质](src/garden/dream/rain/art.py) · [釉彩](src/garden/dream/rain/gold/desk/tea.py) · [水波](src/garden/dream/rain/gold/lake/lake.py) |
+| 重新合成音乐、制作片名 | [配乐](sound/score.py) · [题字](post/titles.py) · [合成](post/film.py) |
+
+[构建与验证](docs/build.md)　·　[分镜与十五幅画面](docs/film.md)　·　[素材出处](THIRD_PARTY.md)　·　[影片 SHA-256](manifests/SHA256SUMS.txt)
 
 ## 一　水从铜首落下
 
@@ -63,22 +75,14 @@
 
 [舷饰](src/garden/dream/rain/gold/lake/hull.py)　·　[荷花](src/garden/dream/rain/gold/lake/lotus.py)　·　[水波](src/garden/dream/rain/gold/lake/lake.py)　·　[夜景灯火](src/garden/dream/rain/gold/lake/eaves.py)
 
-## 在 Blender 里走一遍
+## 镜头与工程
 
-下载[可编辑工程](https://github.com/wslguit/Dreaming-of-Qianlong/releases/download/v1.0.0/Dreaming.of.Qianlong.Blender.zip)，解压后用 Blender 5.2.1 LTS 打开 `Yuanmingyuan.blend`。按小键盘 0 进入相机视图，拖动时间轴即可切换镜头。建议先看第 74、734、1174 帧。
+生成的工程有 10,869 个对象、315 个材质和 20 台动画相机。打开后按小键盘 0 查看相机。拖动时间轴至第 74、734、1174 帧，分别进入水法、茶席与画舫。数字来自制作机上使用本机中文字体的一次重建。
 
-也可以在源码根目录从空场景重建。使用 Python 3.12，将 Blender 加入 PATH 或设置环境变量 `BLENDER`。
+《梦回乾隆 · 金晖》全长 60 秒，24 fps，1,440 帧。影片使用 1920 × 1080 画框，宽银幕画面为 1920 × 816。完整剧照可用全画幅参数独立渲染。园区按镜头需要进行艺术复原，书房为独立搭建的布景。
 
-```sh
-python tools/build.py assets
-python tools/build.py build
-python tools/build.py preview --frame 74 734 1174
-```
+## 开源与署名
 
-默认使用 CPU 和 Cycles。首次构建下载约 74 MB 贴图。各阶段的参数、字体选择、GPU 预览和实际复核结果见[构建说明](docs/build.md)。
+原创建模、运镜、声音合成与后期代码及配套文档文字采用 [MIT 许可证](LICENSE)。贴图来自 Poly Haven，采用 CC0。预览图、影片与其他素材的说明见[素材出处与使用范围](THIRD_PARTY.md)。
 
-影片在 1920 × 1080 的画框内放映，实际宽银幕画面为 1920 × 816。剧照另以完整 16∶9 画幅渲染。成片使用了镜头内的深度和运动向量处理，未使用视频补帧。
-
----
-
-[wslguit](https://github.com/wslguit)　·　[素材出处与使用范围](THIRD_PARTY.md)　·　[版本发布](https://github.com/wslguit/Dreaming-of-Qianlong/releases)
+[wslguit](https://github.com/wslguit)　·　[版本发布](https://github.com/wslguit/Dreaming-of-Qianlong/releases)

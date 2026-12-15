@@ -6,15 +6,15 @@
 
 《梦回乾隆 · 金晖》由 [wslguit](https://github.com/wslguit) 发布。建模脚本、镜头设计、三维布景、配乐和后期制作使用了 AI 编程辅助。项目以圆明园为题材，按短片镜头进行艺术复原。
 
-本次发布保留原创部分的权利，未另行授予开放源码或开放内容许可。有关转载、改编及商业使用，请联系发布者。下列第三方素材各自的许可保持不变。
+本仓库的原创程序代码与配套文档文字采用 [MIT 许可证](LICENSE)。此许可不涵盖单独发布的渲染图、影片与音乐录音。有关这些成品的转载、改编或商业使用，请联系发布者。第三方素材保持各自的许可。
 
-Published by [wslguit](https://github.com/wslguit). The project used AI-assisted programming for scene construction, camera animation, sound and finishing. Original contributions are shared for inspection without a separate open-source or open-content license. For reuse, adaptation or commercial distribution, contact the publisher. Third-party material retains its own terms.
+Published by [wslguit](https://github.com/wslguit) with AI-assisted programming. Original code and documentation text are licensed under the [MIT License](LICENSE). This grant does not cover the rendered images, film or audio recordings. Contact the publisher for reuse of those works. Third-party materials retain their own terms.
 
 ## 贴图 · Textures
 
 [Poly Haven](https://polyhaven.com/license) 将下列素材按 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) 提供。清单给出来源页、直链、字节数、MD5 和 SHA-256。构建脚本逐个核对字节数及 SHA-256。
 
-| 来源页 · Asset | 使用方式 · Role | 交付工程内嵌 · Packed |
+| 来源页 · Asset | 使用方式 · Role | 生成工程内嵌 · Packed |
 | --- | --- | --- |
 | [Rock Face 03](https://polyhaven.com/a/rock_face_03) | 石作，4K JPEG · rock surface | Diffuse, Displacement |
 | [Stone Tiles 02](https://polyhaven.com/a/stone_tiles_02) | 湿石地面，4K JPEG · paving | Diffuse, Roughness, Displacement |
@@ -29,10 +29,10 @@ The build imports ten files. The final world replaces the intermediate HDRI and 
 
 - [Blender](https://www.blender.org/) 5.2.1 LTS、Cycles、OptiX、Open Image Denoise 和 [FFmpeg](https://ffmpeg.org/) 用于制作。工具安装包和驱动均不随项目分发。
 - 成片后期使用 [BlenDLSS5](https://github.com/ProdbyLGCY/BLENDLSS) 2.6.1，LGCY Creative Studios。按镜头结合深度与运动向量处理。仓库和附件均不含该插件或 NVIDIA 运行库。普通场景重建、检查和预览不需要这些组件。
-- 题字使用华文行楷、华文楷体，部分立体字使用楷体。交付工程中的文字已转为几何体，未附带字体文件。重建时可指定已获许可且含相应汉字的本机字体。
+- 题字使用华文行楷、华文楷体，部分立体字使用楷体。生成工程中的文字已转为几何体，未附带字体文件。重建时可指定已获许可且含相应汉字的本机字体。
 - 《长春引 · 雨霁》与环境音由 [Python 和 NumPy](sound/score.py) 合成。没有引入其他短片的录音。
 
-Blender, FFmpeg, GPU drivers, BlenDLSS and display fonts are separate tools. None are redistributed. The prebuilt scene contains relief meshes for the inscriptions. The optional rebuild reads local fonts. The soundtrack and ambience are synthesized from code.
+Blender, FFmpeg, GPU drivers, BlenDLSS and display fonts are separate tools. None are redistributed. The generated scene contains relief meshes for the inscriptions. The optional rebuild reads local fonts. The soundtrack and ambience are synthesized from code.
 
 ## 复原参考 · Research references
 
